@@ -36,8 +36,8 @@ window.INVITE = {
   /* Google Apps Script Web App URL for RSVP. Deploy Code.gs as Web App and paste the URL here: */
   rsvpScriptUrl: "https://script.google.com/macros/s/AKfycbz4DFneiWlAAROK1EcWbegkxa849On0ax9_rLRBG-KOGZEjGnSvH_QeuA_9FgXIQoFs/exec",
 
-  /* Add photos to assets/, e.g. "assets/couple.jpg". Portrait is the arch photo; gallery takes 4; glimpse takes 2. */
+  /* Add photos to assets/, e.g. "assets/couple.jpg". Portrait is the arch photo; gallery takes 4; glimpse takes 1. */
   portrait: "assets/img7.jpeg",
   gallery: ["assets/img1.jpeg", "assets/img2.jpeg", "assets/img4.jpg", "assets/img4.jpeg"],
-  glimpse: ["gallery.png", "gallery2.png"]
+  glimpse: ["assets/nostalgic-sibling-embrace.jpg"]
 };

@@ -111,6 +111,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
 .item .n{font:500 21px/1.25 var(--body);margin-top:6px}
 .item .a{font-size:16px;color:var(--soft)}
 .item .link{display:inline-block;margin-top:10px}
+.loc-qr{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:6px;width:fit-content;padding:10px;background:var(--card2);border:1px solid rgba(171,134,68,.28);border-radius:12px}
+.loc-qr img{width:132px;height:132px;object-fit:contain;display:block;border-radius:6px}
+.loc-qr span{font:600 10px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 
 /* families + gallery */
 .fam{display:grid;gap:14px;max-width:420px;width:100%;margin:24px auto 0;box-sizing:border-box}
@@ -120,6 +123,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
 .fam .c > div:not(.gcap):not(.nm):not(.of){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:22px auto 0}
 .gal img,.gal .ph{width:100%;aspect-ratio:3/4;object-fit:cover;display:grid;border-radius:6px}
+.gal.one{grid-template-columns:1fr;max-width:340px}
+.gal.one img{aspect-ratio:auto;height:auto}
 
 /* rsvp + wishes */
 .rs{max-width:360px;margin:0 auto}
@@ -218,6 +223,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
       <div class="a" data-t="address"></div>
       <div class="a" id="hijriLine" hidden></div>
       <a class="link" id="mapLink" target="_blank" rel="noopener">View map →</a>
+      <div class="loc-qr">
+        <img src="qr.png" alt="Location QR code" loading="lazy">
+        <span>Scan for location</span>
+      </div>
     </div>
     <div class="item" id="recItem" hidden>
       <div class="n" id="recLine"></div>
@@ -243,8 +252,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
 </section>
 
 <section class="sec pad rv" id="glimpseSec" style="padding-top:10px">
-  <div class="gcap">Glimpse</div><h2>A Little Glimpse</h2>
-  <div class="gal" id="glimpse"></div>
+  <div class="gcap">Glimpse</div><h2>Nikkah Ceremony</h2>
+  <div class="gal one" id="glimpse"></div>
 </section>
 
 <div class="band" style="background-image:url(assets/band-1.jpg)"></div>
@@ -303,7 +312,7 @@ const who=C.bride+' & '+C.groom;
 $('#portrait').append(pic(C.portrait,who));
 for(let i=0;i<4;i++)$('#gal').append(pic(C.gallery[i],who));
 if(C.glimpse&&C.glimpse.length){
-  C.glimpse.slice(0,2).forEach(src=>$('#glimpse').append(pic(src,who)));
+  $('#glimpse').append(pic(C.glimpse[0],who));
 }else{$('#glimpseSec').hidden=true;}
 
 /* map */
