@@ -242,6 +242,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
   <div class="gal" id="gal"></div>
 </section>
 
+<section class="sec pad rv" id="glimpseSec" style="padding-top:10px">
+  <div class="gcap">Glimpse</div><h2>A Little Glimpse</h2>
+  <div class="gal" id="glimpse"></div>
+</section>
+
 <div class="band" style="background-image:url(assets/band-1.jpg)"></div>
 <!-- RSVP section (hidden) — uncomment this block and the matching "rsvp submission" block in the script below to switch RSVP back on.
 <section class="sec pad rv">
@@ -297,6 +302,9 @@ const pic=(src,alt)=>{if(src){const i=new Image();i.src=src;i.alt=alt;i.loading=
 const who=C.bride+' & '+C.groom;
 $('#portrait').append(pic(C.portrait,who));
 for(let i=0;i<4;i++)$('#gal').append(pic(C.gallery[i],who));
+if(C.glimpse&&C.glimpse.length){
+  C.glimpse.slice(0,2).forEach(src=>$('#glimpse').append(pic(src,who)));
+}else{$('#glimpseSec').hidden=true;}
 
 /* map */
 if(C.mapUrl)$('#mapLink').href=C.mapUrl;else $('#mapLink').hidden=true;
