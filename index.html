@@ -123,8 +123,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
 .fam .c > div:not(.gcap):not(.nm):not(.of){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:22px auto 0}
 .gal img,.gal .ph{width:100%;aspect-ratio:3/4;object-fit:cover;display:grid;border-radius:6px}
-.gal.one{grid-template-columns:1fr;max-width:340px}
-.gal.one img{aspect-ratio:auto;height:auto}
 
 /* rsvp + wishes */
 .rs{max-width:360px;margin:0 auto}
@@ -246,14 +244,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
    </div>
 </section>
 
-<section class="sec pad rv">
+<!-- <section class="sec pad rv">
   <div class="gcap">Moments</div><h2>A Few Favourites</h2>
   <div class="gal" id="gal"></div>
-</section>
+</section> -->
 
 <section class="sec pad rv" id="glimpseSec" style="padding-top:10px">
   <div class="gcap">Glimpse</div><h2>Nikkah Ceremony</h2>
-  <div class="gal one" id="glimpse"></div>
+  <div class="gal" id="glimpse"></div>
 </section>
 
 <div class="band" style="background-image:url(assets/band-1.jpg)"></div>
@@ -312,7 +310,7 @@ const who=C.bride+' & '+C.groom;
 $('#portrait').append(pic(C.portrait,who));
 for(let i=0;i<4;i++)$('#gal').append(pic(C.gallery[i],who));
 if(C.glimpse&&C.glimpse.length){
-  $('#glimpse').append(pic(C.glimpse[0],who));
+  C.glimpse.slice(0,2).forEach(src=>$('#glimpse').append(pic(src,who)));
 }else{$('#glimpseSec').hidden=true;}
 
 /* map */
