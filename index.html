@@ -244,12 +244,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
    </div>
 </section>
 
-<!-- <section class="sec pad rv">
+<!-- Moments section (hidden)
+<section class="sec pad rv">
   <div class="gcap">Moments</div><h2>A Few Favourites</h2>
   <div class="gal" id="gal"></div>
-</section> -->
+</section>
+-->
 
-<section class="sec pad rv" id="glimpseSec" style="padding-top:10px">
+<section class="sec pad rv" id="glimpseSec">
   <div class="gcap">Glimpse</div><h2>Nikkah Ceremony</h2>
   <div class="gal" id="glimpse"></div>
 </section>
@@ -308,7 +310,7 @@ const pic=(src,alt)=>{if(src){const i=new Image();i.src=src;i.alt=alt;i.loading=
   const d=document.createElement('div');d.className='ph';d.textContent='Photo';return d;};
 const who=C.bride+' & '+C.groom;
 $('#portrait').append(pic(C.portrait,who));
-for(let i=0;i<4;i++)$('#gal').append(pic(C.gallery[i],who));
+if($('#gal'))for(let i=0;i<4;i++)$('#gal').append(pic(C.gallery[i],who));
 if(C.glimpse&&C.glimpse.length){
   C.glimpse.slice(0,2).forEach(src=>$('#glimpse').append(pic(src,who)));
 }else{$('#glimpseSec').hidden=true;}
